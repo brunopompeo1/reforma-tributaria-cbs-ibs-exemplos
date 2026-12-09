@@ -166,7 +166,7 @@ São calculados pelas regras e tabelas vigentes da LC 214/2025 com as alíquotas
 Sim. A mesma API existe como servidor MCP (`npx @brunopompeo/brazil-ai-x402-mcp`). Veja [brazil-ai-fiscal-apis-x402](https://github.com/brunopompeo1/brazil-ai-fiscal-apis-x402).
 
 **Como foi testado?**
-Os exemplos em curl, Node, Python e PHP foram executados contra a API real antes da publicação. O de C# foi compilado com .NET 9. O de Delphi foi escrito com as units padrão do Delphi 10.3+, mas não compilado neste repositório; se der erro na sua versão, abra uma issue.
+Os exemplos em curl, Node, Python, PHP e C# rodam contra a API real a cada alteração e toda segunda-feira, numa máquina Linux limpa do GitHub Actions (veja o selo no topo). O de Delphi foi escrito com as units padrão do Delphi 10.3+, mas não compilado neste repositório; se der erro na sua versão, abra uma issue.
 
 ---
 
