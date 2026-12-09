@@ -1,0 +1,58 @@
+name: Exemplos rodando de verdade
+
+# Roda cada exemplo contra a API real, usando o teste grátis (sem chave),
+# em uma máquina Linux limpa do GitHub. Um job por linguagem.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1" # toda segunda, 06h17 em Brasília
+
+permissions:
+  contents: read
+
+jobs:
+  curl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash exemplos/curl/calcular.sh | tee saida.txt
+      - run: grep -q 200029 saida.txt
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node exemplos/node/calcular.mjs | tee saida.txt
+      - run: grep -q 200029 saida.txt
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python exemplos/python/calcular.py | tee saida.txt
+      - run: grep -q 200029 saida.txt
+
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: php exemplos/php/calcular.php | tee saida.txt
+      - run: grep -q 200029 saida.txt
+
+  csharp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet run --project exemplos/csharp | tee saida.txt
+      - run: grep -q 200029 saida.txt

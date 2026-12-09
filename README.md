@@ -1,5 +1,7 @@
 # Reforma Tributária: calcular CBS e IBS na NFS-e (exemplos em curl, Node, Python, PHP, C# e Delphi)
 
+[![Exemplos rodando de verdade](https://github.com/brunopompeo1/reforma-tributaria-cbs-ibs-exemplos/actions/workflows/exemplos.yml/badge.svg)](https://github.com/brunopompeo1/reforma-tributaria-cbs-ibs-exemplos/actions/workflows/exemplos.yml)
+
 Exemplos prontos para **calcular CBS e IBS** (LC 214/2025) de uma NFS-e ou NF-e e receber de volta o **CST**, o **cClassTrib** e o **grupo `gIBSCBS`** já montado para o XML. Cada exemplo cabe em um arquivo e roda com o **teste grátis** (3 chamadas por IP por dia, sem cadastro).
 
 > Para quem é: programador de software house, ERP ou emissor de nota que precisa adaptar o sistema à Reforma Tributária sem subir o servidor Java da calculadora oficial.
